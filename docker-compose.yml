@@ -31,6 +31,7 @@ services:
       - DB_PASSWORD=motdepasse
       - DB_HOST=db
       - DB_PORT=5432
+      - AFRICA_STYLE_PASSWORD=africa-style-local
     depends_on:
       - db
 
