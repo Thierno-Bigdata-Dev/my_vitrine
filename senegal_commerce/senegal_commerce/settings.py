@@ -94,8 +94,31 @@ WSGI_APPLICATION = 'senegal_commerce.wsgi.application'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
 DB_HOST = config('DB_HOST', default='')
+DATABASE_URL = config('DATABASE_URL', default='')
 
-if DB_HOST:
+if DATABASE_URL:
+    from urllib.parse import urlparse, parse_qs
+
+    parsed = urlparse(DATABASE_URL)
+    sslmode_params = parse_qs(parsed.query).get('sslmode', [])
+    db_options = {}
+    if sslmode_params:
+        db_options['sslmode'] = sslmode_params[0]
+    elif parsed.hostname not in ('localhost', '127.0.0.1'):
+        db_options['sslmode'] = 'require'
+
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': parsed.path.lstrip('/'),
+            'USER': parsed.username,
+            'PASSWORD': parsed.password,
+            'HOST': parsed.hostname,
+            'PORT': parsed.port or 5432,
+            'OPTIONS': db_options,
+        }
+    }
+elif DB_HOST:
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
