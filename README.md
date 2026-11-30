@@ -33,6 +33,14 @@ Grâce à Docker Compose, l'installation et le lancement du projet sont grandeme
 3. **Accéder à l'application** :
    L'application devrait maintenant être accessible à l'adresse suivante : [http://localhost:8002](http://localhost:8002).
 
+4. **Charger la boutique Africa Style** (costumes africains) :
+
+   ```bash
+   docker-compose exec web python manage.py create_africa_style
+   ```
+
+   Crée le vendeur `africa_style`, la boutique **Africa Style** (Dakar, WhatsApp +221 77 139 36 42), 4 catégories (Homme, Femme, Cérémonie, Enfant) et 12 produits avec visuels. Commande idempotente : réexécutable sans doublons.
+
 ## Services Docker
 
 - **Web (`senegal_web_container`)**
