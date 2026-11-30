@@ -16,5 +16,5 @@ COPY senegal_commerce/ /app/
 # Exposer le port de Django
 EXPOSE 8000
 
-# Lancer le serveur Django
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+# Lancer le serveur Django en production
+CMD ["sh", "-c", "python manage.py collectstatic --noinput && python manage.py migrate && python manage.py create_africa_style && gunicorn senegal_commerce.wsgi:application --bind 0.0.0.0:${PORT:-8000} --workers 2"]
