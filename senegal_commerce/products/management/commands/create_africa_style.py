@@ -1,4 +1,6 @@
-from django.core.management.base import BaseCommand
+import os
+
+from django.core.management.base import BaseCommand, CommandError
 from django.contrib.auth import get_user_model
 from shops.models import Shop
 from products.models import Category, Product
@@ -65,6 +67,8 @@ class Command(BaseCommand):
     help = 'Créer la boutique Africa Style (costumes africains) avec son catalogue'
 
     def handle(self, *args, **options):
+        password = os.environ.get('AFRICA_STYLE_PASSWORD')
+
         owner, created = User.objects.get_or_create(
             username='africa_style',
             defaults={
@@ -76,8 +80,13 @@ class Command(BaseCommand):
                 'address': f"{SHOP_DATA['address']}, {SHOP_DATA['city']}",
             }
         )
-        if created:
-            owner.set_password('africastyle2026')
+        if created and not password:
+            raise CommandError(
+                "Variable AFRICA_STYLE_PASSWORD manquante : impossible de créer "
+                "le vendeur africa_style. Définissez-la puis relancez la commande."
+            )
+        if password:
+            owner.set_password(password)
             owner.save()
 
         shop, created = Shop.objects.get_or_create(

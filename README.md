@@ -41,6 +41,12 @@ Grâce à Docker Compose, l'installation et le lancement du projet sont grandeme
 
    Crée le vendeur `africa_style`, la boutique **Africa Style** (Dakar, WhatsApp +221 77 139 36 42), 4 catégories (Homme, Femme, Cérémonie, Enfant) et 12 produits avec visuels. Commande idempotente : réexécutable sans doublons.
 
+   Le mot de passe du vendeur vient de la variable d'environnement `AFRICA_STYLE_PASSWORD` (définie automatiquement par `render.yaml` en production). En local, exportez-la avant la commande :
+
+   ```bash
+   export AFRICA_STYLE_PASSWORD='votre-mot-de-passe'
+   ```
+
 ## Services Docker
 
 - **Web (`senegal_web_container`)**
